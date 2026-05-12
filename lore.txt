@@ -1,0 +1,17 @@
+Ort kellershop = new Ort("Shop Keller", "KG", "Dies ist ein Obdachloser");
+        Ort egshop = new Ort("Shop EG", "EG", "Dies ist ein Obdachloser");
+        Ort ogshop = new Ort("Shop OG", "1. OG", "Dies ist ein Obdachloser");
+        Ort dbshop = new Ort("Shop DB", "Dachboden", "Dies ist ein Obdachloser");
+        Ort wohnzimmer = new Ort("Wohnzimmer", "EG", "Hier lebt der Bruder vom Obdachlosen... bzw. lebte");
+        Ort esszimmer = new Ort("Esszimmer", "EG", "Hier wurden Ratten gegessen");
+        Ort badezimmer = new Ort("Badezimmer", "EG", "Hier ist überall Fußpilz auf dem Boden, trage Schlappen");
+        Ort kuche = new Ort("Küche", "EG", "Hier wurde die Mutter beim Frühstück ermordet");
+        Ort schlafzimmer = new Ort("(Schlafzimmer", "1. OG", "Hier sind viele Dinge passiert...");
+        Ort kinderzimmer = new Ort("Kinderzimmer", "1. OG", "Ein kleiner Junge ist nie mehr aufgewacht");
+        Ort bibliothek = new Ort("Bibliothek", "Dachboden", "Viele Bücher");
+        Ort kellerflur = new Ort("Kellerflur", "KG", "Hier stinkt es");
+        Ort egflur = new Ort("EG Flur", "EG", "Da liegt ein Mann");
+        Ort ogflur = new Ort("OG Flur", "1. OG", "Da liegt eine Frau");
+        Ort dbflur = new Ort("Dachboden Flur", "Dachboden", "Noch keine Lore");
+        Ort treppe = new Ort ("Treppen", "Haus", "Da ist ein Betrunkener Mann");
+#

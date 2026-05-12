@@ -1,0 +1,92 @@
+import java.util.Scanner;
+public class rätsel1
+{
+    Rätsel r1;
+    public static void wait(int ms)
+    {
+        try
+        {
+            Thread.sleep(ms);
+        }
+        catch(InterruptedException ex)
+        {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        boolean raetselGueltig = true;
+        Scanner scanner = new Scanner(System.in);
+
+        
+
+        while(raetselGueltig)
+        {
+            System.out.println("Willkomen, das ist Rätsel 1");
+            System.out.println("Rätsel 1:");
+            System.out.println("Was hat Schlüssel und liegt flach?");
+            String rätselAntwort = scanner.nextLine();
+            if(rätselAntwort.equalsIgnoreCase("Tastatur"))
+            {
+                System.out.println("Richtig");
+                wait(1500);
+                System.out.println("Jetzt die nächste Rätsel");
+                wait(1500);
+                System.out.println("Rätsel 3:");
+                wait(1500);
+                System.out.println("Du bist in einem Zimmer mit 3 Türen.");
+                wait(2000);
+                System.out.println("Hinter Tür Nr.1 ist Feuer");
+                wait(2000);
+                System.out.println("Hinter Tür Nr.2 ist ein Löwe, der seit 3 Jahren nichts gegessen hat");
+                wait(2000);
+                System.out.println("Hinter Tür Nr.3 ist ein Auftragskiller");
+                wait(2000);
+                System.out.println("Welche Tür ist am sichersten?");
+                wait(2000);
+                rätselAntwort = scanner.nextLine();
+                if(rätselAntwort.equalsIgnoreCase("2"))
+                {
+                    System.out.println("Richtig");
+                    wait(1500);
+                    System.out.println("Jetzt die nächste");
+                    wait(1500);
+                    System.out.println("Rätsel 3:");
+                    wait(1500);
+                    System.out.println("Ich habe Städte, aber keine Häuser");
+                    wait(2000);
+                    System.out.println("Ich habe Flüsse, aber kein Wasser");
+                    wait(2000);
+                    System.out.println("Was bin ich?");
+                    wait(2000);
+                    rätselAntwort = scanner.nextLine();
+                    if(rätselAntwort.equalsIgnoreCase("Karte")|rätselAntwort.equalsIgnoreCase("Landkarte"))
+                    {
+                        System.out.println("Richtig");
+                        wait(1500);
+                        System.out.println("Du hast es geschafft!");
+                        wait(1500);
+                        raetselGueltig = false;
+                    }
+                }
+            }
+            else if(raetselGueltig = true)
+            {
+                System.out.println("Falsch");
+                System.out.println("Willst du nochmal versuchen?");
+                rätselAntwort = scanner.nextLine();
+                if(rätselAntwort.equalsIgnoreCase("Ja"))
+                {
+                    raetselGueltig = true;
+                }
+                else
+                {
+                    raetselGueltig = false;
+                }
+                    
+            }
+            
+        }
+    }
+}

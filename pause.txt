@@ -1,0 +1,8 @@
+public static void pause(double sec)
+    {
+        try {
+            Thread.sleep((long)(sec * 1000)); // <- Keine ms Angaben möglich!
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }

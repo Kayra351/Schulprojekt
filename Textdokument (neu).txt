@@ -1,0 +1,27 @@
+boolean JNb = false;
+        String gs = "";
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.println("Wie ist dein Name?");
+        String n = scanner.nextLine();
+        while(!JNb) {
+            System.out.println("Bist du ein Junge oder Mädchen?");
+            String BM = Ort.readLineOrStop(scanner).toLowerCase();
+            if(BM.equalsIgnoreCase("Junge")) {
+                JNb = true;
+                gs = "Junge";
+                System.out.println("Super!");
+                Ort.pause(1);     
+            } else if(BM.equalsIgnoreCase("Mädchen")) {
+                JNb = true;
+                gs = "Mädchen";
+                System.out.println("Super!");
+                Ort.pause(1);
+            } else {
+                System.err.println("Ungültige Eingabe!");
+                Ort.cs();
+            }
+        }
+        JNb = false;
+        
+        MC mc = new MC(n, gs);

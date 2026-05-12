@@ -1,0 +1,319 @@
+/**
+ * Beschreiben Sie hier die Klasse Orte.
+ * 
+ * @author Steven
+ * @version 03/06/2026
+ */
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Ort extends MC
+{
+    private String name;
+    private String etage;
+    private String lore;
+    private List<Ort> nachbarn = new ArrayList<>();
+    private List<String> gegenstaende = new ArrayList<>();
+    static List<String> playerInv = new ArrayList<>();
+    private List<String> inventar = new ArrayList<>();
+    
+    //private String gegner;
+    //private String gegenstande;
+    
+    // --- ATTRIBUTE ---
+    public Ort(String name, String etage, String lore)
+    {
+        this.name = name;
+        this.etage = etage;
+        this.lore = lore;
+    }
+    
+    public void itemAdd(String item) {
+        this.gegenstaende.add(item);
+    }
+    
+    // --- GETTER & SETTER ---
+    public String getName()
+    {
+        return name;
+    }
+    
+    public String getEtage()
+    {
+        return etage;
+    }
+    
+    public String getLore()
+    {
+        return lore;
+    }
+    
+    public void setName(String name)
+    {
+        this.name = name;
+    }
+    
+    public void setEtage(String etage)
+    {
+        this.etage = etage;
+    }
+    
+    public void setLore (String lore)
+    {
+        this.lore = lore;
+    }
+    
+    public List<Ort> getNachbarn() 
+    { 
+        return nachbarn; 
+    }
+    
+    public void platziereGegenstand(String name) {
+        gegenstaende.add(name);
+    }
+    
+    public List<String> getGegenstaende() {
+        return gegenstaende;
+    }
+    
+    // --- ... ---
+    @Override
+    public String toString() {
+        return name + " (" + etage + ")";
+    }
+    
+    // --- CLEAR SCREEN ---
+    public static void cs()
+    {
+        System.out.print('\u000c');
+    }
+    
+    // --- ADD NACHBAR ---
+    public void addNachbar(Ort ort) {
+        nachbarn.add(ort);
+    }
+    
+    // --- RÄUME VERBINDEN ---
+    public void verbinde(Ort anderer) {
+        this.addNachbar(anderer);
+        anderer.addNachbar(this);
+    }
+    
+    // --- ADD ITEM ---
+    public void addItem(String item) {
+        inventar.add(item);
+        System.out.println(item + " wurde eingesteckt");
+    }
+    
+    // --- CREEPY TEXT --- 
+    public static void creepyText(String text) { 
+        for (char c : text.toCharArray()) { 
+            System.out.print(c); 
+            try { 
+                Thread.sleep(100);
+            } catch (InterruptedException e) { 
+                // Nichts tun, einfach ignorieren 
+            } 
+        } 
+        System.out.println(); // Zeilenumbruch am Ende 
+    }
+    
+    // --- PAUSE ---
+    public static void pause(double sec)
+    {
+        try {
+            Thread.sleep((long)(sec * 1000)); // <- Keine ms Angaben möglich!
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    // --- "STOP" CHECK ---
+    public static String readLineOrStop(Scanner scanner) {
+        String input = scanner.nextLine();
+        if(input.equalsIgnoreCase("stop")) {
+            System.out.println("Spiel wurde gestoppt!");
+            System.exit(0); // Programm sofort beenden
+        }
+        return input;
+    }
+    
+    // --- MAIN ---
+    public static void main(String[] args) 
+    {
+        boolean JNb = false;
+        
+        System.out.println("Willkommen zu Escape If You Can");
+        pause(2);
+        
+        System.out.println("Das Spiel ist komplett Textbasierend und es wird keine Bilder enthalten!");
+        pause(3);
+        
+        //Ort *NAME* = new Ort("*NAME*" , "*ETAGE / ORT*", "LORE (KURZE GESCHICHTE)");
+                
+        Ort kellershop = new Ort("Shop Keller", "KG", "Dies ist ein Obdachloser");
+        Ort egshop = new Ort("Shop EG", "EG", "Dies ist ein Obdachloser");
+        Ort ogshop = new Ort("Shop OG", "OG", "Dies ist ein Obdachloser");
+        Ort dbshop = new Ort("Shop DB", "Dachboden", "Dies ist ein Obdachloser");
+        Ort wohnzimmer = new Ort("Wohnzimmer", "EG", "Noch keine Lore");
+        Ort esszimmer = new Ort("Esszimmer", "EG", "Noch keine Lore");
+        Ort badezimmer = new Ort("Badezimmer", "EG", "Noch keine Lore");
+        Ort kuche = new Ort("Küche", "EG", "Hier wurde die Mutter beim Frühstück ermordet");
+        Ort egflur = new Ort("EG Flur", "EG", "Noch keine Lore");
+        Ort schlafzimmer = new Ort("(Schlafzimmer", "1. OG", "Noch keine Lore");
+        Ort kinderzimmer = new Ort("Kinderzimmer", "1. OG", "Ein kleiner Junge ist nie mehr aufgewacht");
+        Ort kellerflur = new Ort("Kellerflur", "KG", "Hier stinkt es");
+        Ort ogflur = new Ort("OG Flur", "1. OG", "Noch keine Lore");
+        Ort dbflur = new Ort("Dachboden Flur", "Dachboden", "Noch keine Lore");
+        Ort bibliothek = new Ort("Bibliothek", "Dachboden", "Viele Bücher");
+        Ort treppe = new Ort ("Treppen", "Haus", "Noch keine Lore");
+        
+        //--- RAUM NACHBARN ---
+        egflur.verbinde(wohnzimmer);
+        egflur.verbinde(kuche);
+        egflur.verbinde(badezimmer);
+        egflur.verbinde(esszimmer);
+        
+        kuche.verbinde(esszimmer);
+        
+        treppe.verbinde(egflur);
+        treppe.verbinde(ogflur);
+        treppe.verbinde(dbflur);
+        treppe.verbinde(kellerflur);
+        
+        //--- RAUM ITEMS---
+        kuche.itemAdd("Rostiges Messer");
+        
+        List<Ort> orte = Arrays.asList(
+            kellershop, egshop, ogshop, dbshop,
+            wohnzimmer, esszimmer, badezimmer, kuche,
+            egflur, schlafzimmer, kinderzimmer, kellerflur,
+            ogflur, dbflur, bibliothek, treppe
+        );
+        
+        Ort aktuellerOrt = orte.get(8);
+        
+        Scanner scanner = new Scanner(System.in);
+        while(!JNb) {
+            creepyText("Bist du bereit? (J/N)");
+            pause(2.1);
+            String JN = readLineOrStop(scanner).toLowerCase();
+            if(JN.equalsIgnoreCase("J")) {
+                JNb = true;
+                System.out.println("Dann los gehts");
+                pause(1.5);
+                aktionen(aktuellerOrt, scanner, orte, playerInv);               
+            } else if(JN.equalsIgnoreCase("N")) {
+                JNb = true;
+                System.out.println("Dann Pech");
+                System.exit(0);
+            } else {
+                System.err.println("Ungültige Eingabe!");
+                cs();
+            }
+        }
+        
+        aktuellerOrt = bewege(aktuellerOrt, scanner, orte);
+        aktionen(aktuellerOrt, scanner, orte, playerInv);
+    }
+    
+    // --- BEWEGEN ---
+    private static Ort bewege(Ort aktuellerOrt, Scanner scanner, List<Ort> orte) {
+        while (true) {
+            System.out.println("Du bist im: " + aktuellerOrt.getName());
+            System.out.println("Wo willst du hin?");
+            
+            List<Ort> nachbarn = aktuellerOrt.getNachbarn();
+            
+            if (nachbarn.isEmpty())
+            {
+                System.err.println("Softlock...");
+                return aktuellerOrt;
+            }
+    
+            String ziele = nachbarn.stream()
+                .map(o -> o.getName())
+                .collect(Collectors.joining(", "));
+            
+            System.out.println("Mögliche Ziele: " + ziele);
+    
+            String move = readLineOrStop(scanner).toLowerCase();
+    
+            for (Ort o : nachbarn) {
+                if (o.getName().equalsIgnoreCase(move)) {
+                    cs();
+                    return o;
+                }
+            }
+    
+            System.err.println("Ungültige Eingabe!");
+        }
+    }
+    
+    // --- AKTIONEN ---
+    private static void aktionen(Ort aktuellerOrt, Scanner scanner, List<Ort> orte, List<String> inventar) {
+        // Set, um genutzte Aktionen zu speichern
+        Set<String> genutzteAktionen = new HashSet<>();
+        cs();
+        while (true) {
+            System.out.println("Du bist aktuell im: " + aktuellerOrt.getName());
+            
+            List<String> aktionenListe = new ArrayList<>();
+            if (!genutzteAktionen.contains("lore"))
+            {
+                aktionenListe.add("Lore");
+            }
+            
+            if (!genutzteAktionen.contains("etage"))
+            {
+                aktionenListe.add("Etage");
+            }
+            aktionenListe.add("Bewegen");
+            aktionenListe.add("Inventar");
+    
+            System.out.println("Aktionen: " + String.join(", ", aktionenListe));
+    
+            String action = readLineOrStop(scanner).toLowerCase();
+    
+            switch (action) {
+                case "etage":
+                    if (genutzteAktionen.contains("etage")) {
+                        System.err.println("Etage wurde bereits genutzt!");
+                    } else {
+                        cs();
+                        System.out.println("Du bist im " + aktuellerOrt.getEtage());
+                        genutzteAktionen.add("etage");
+                    }
+                    break;
+                
+                case "lore":
+                    if (genutzteAktionen.contains("lore")) {
+                        System.err.println("Lore wurde bereits genutzt!");
+                    } else {
+                        cs();
+                        System.out.println(aktuellerOrt.getLore());
+                        genutzteAktionen.add("lore");
+                    }
+                    break;
+                    
+                case "inventar":
+                    cs();
+                    if (inventar.isEmpty()) {
+                        System.out.println("Dein Inventar ist leer.");
+                    } else {
+                        System.out.println("Dein Inventar: " + String.join(", ", inventar));
+                    }
+                    break;
+                    
+                case "bewegen":
+                    aktuellerOrt = bewege(aktuellerOrt, scanner, orte);
+                    genutzteAktionen.clear();
+                    break;
+    
+                default:
+                    System.err.println("Ungültige Eingabe!");
+            }
+        }
+    }
+}

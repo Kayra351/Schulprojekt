@@ -1,0 +1,16 @@
+private List<String> inventar = new ArrayList<>();
+
+// --- INVENTAR ---
+    
+    public void zeigeInventar() {
+        if (inventar.isEmpty()) {
+            System.out.println("Dein Inventar ist leer.");
+        } else {
+            System.out.println("Dein Inventar: " + String.join(", ", inventar));
+        }
+    }
+    
+    public void addItem(String item) {
+        inventar.add(item);
+        System.out.println(item + " wurde eingesteckt");
+    }

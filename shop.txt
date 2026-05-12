@@ -1,0 +1,123 @@
+
+/**
+ * Beschreiben Sie hier die Klasse KellerShop.
+ * 
+ * @author (Ihr Name) 
+ * @version (eine Versionsnummer oder ein Datum)
+ */
+import java.util.Scanner;
+import java.util.*;
+public class Shop 
+{
+    private static int muenzen;
+    private static int preis;
+    private String Itemname;
+    
+    public Shop( String Itemname, int preis){
+        this.Itemname= Itemname;
+        this.preis= preis;
+    }
+    
+        public static void main(String[] args) {
+            boolean Shopantwort = false;
+            muenzen = 34;
+            Shop eins = new Shop("Gegenstand1", 20);
+            Shop zwei = new Shop("Gegenstand2", 20);
+            Shop drei = new Shop("Gegenstand3", 20);
+            Shop vier = new Shop("Gegenstand4", 20);
+            Shop funf = new Shop("Gegenstand5", 20);  
+            System.out.println("Willkommen im Shop");
+            while(!Shopantwort){
+                Scanner myObj = new Scanner(System.in); 
+                System.out.println("Deine Münzen: " + muenzen);
+                System.out.println("Was möchtest du kaufen?");
+                System.out.println("Items:" + eins.getItemname()+", " +zwei.getItemname()+", " +drei.getItemname()+", " +vier.getItemname()+", "+funf.getItemname());
+                String antwort = myObj.nextLine();  
+                
+                if(antwort.equalsIgnoreCase("Gegenstand1" )|antwort.equalsIgnoreCase("Gegenstand2" )|antwort.equalsIgnoreCase("Gegenstand3" )|antwort.equalsIgnoreCase("Gegenstand4" )|antwort.equalsIgnoreCase("Gegenstand5" ))
+                {  
+
+                    Kaufen(preis, muenzen); 
+                    System.out.println("Du hast noch " + muenzen + " Münzen übrig");
+                    Shopantwort = true;
+                    
+                } 
+                else
+                {
+                    System.out.print('\u000c');
+                    System.err.println("Das Item gibt es zurzeit nicht");
+                    System.out.println("Such dir was anderes aus");
+                }
+                if(antwort.equalsIgnoreCase("Gegenstand1"))
+                {
+                    Shopantwort = true;
+                    
+                }
+                else if(antwort.equalsIgnoreCase("Gegenstand2"))
+                {
+                    Shopantwort = true;
+                    
+                }
+                else if(antwort.equalsIgnoreCase("Gegenstand3"))
+                {
+                    Shopantwort = true;
+                    
+                }
+                else if(antwort.equalsIgnoreCase("Gegenstand4"))
+                {
+                    Shopantwort = true;
+                    
+                }
+                else if(antwort.equalsIgnoreCase("Gegenstand5"))
+                {
+                    Shopantwort = true;
+                    
+                }
+            }
+        }
+        public static void Kaufen(int pPreis,int pMuenzen)
+        {
+            pPreis = preis;
+            pMuenzen = muenzen;
+            if(muenzen > pPreis)
+            {
+                System.out.print('\u000c');
+                muenzen= muenzen-pPreis;
+                System.out.println("Item wurde gekauft");
+            }
+            else
+            {
+                System.out.print('\u000c');
+                System.err.println("Du hast nicht genug Münzen dafür");
+            }
+        }
+
+    
+        public int getMuenzen() 
+        {
+           return muenzen;
+        }
+        
+        public int getPreis()  
+        {
+           return preis;
+        }
+        public String getItemname()
+        {
+            return Itemname;
+        }
+        
+        public void setMünzen(int muenzen) 
+        {
+           this.muenzen = muenzen;
+        }
+        
+        public void setPreis(int preis) 
+        {
+           this.preis = preis;
+        }
+        public void setItemname(String Itemname)
+        {
+            this.Itemname= Itemname;
+        }
+     }

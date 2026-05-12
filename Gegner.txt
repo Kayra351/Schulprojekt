@@ -1,0 +1,30 @@
+import java.util.Random;
+public class Gegner
+{
+    protected int health;
+    protected int attack;
+    protected String name;
+    private static Random rand = new Random();
+    
+    public Gegner(String name, int health, int attack)
+    {
+        this.name = name;
+        this.attack = attack;
+        this.health = health;
+    }
+
+    public static void createRandomEnemy()
+    {
+        Ort.cs();
+        String[] names = {"Goblin", "Ork", "Skelett"};
+        String name = names[rand.nextInt(names.length)];
+        int health = rand.nextInt(100) + 50; // 50–150 Leben
+        int attack = rand.nextInt(30) + 20;   // 20–50 Schaden
+        Gegner g1 = new Gegner(name, health, attack);
+        System.out.println("Name lautet: " + name);
+        System.out.println("Seine Lebenspunkte sind: " + health);
+        System.out.println("Er macht " + attack + " Schaden");
+    }
+    
+    
+}

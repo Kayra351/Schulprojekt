@@ -1,0 +1,16 @@
+#BlueJ class context
+comment0.target=Wurfmesser
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ Wurfmesser.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ s\ a\ t\ z
+comment1.target=Wurfmesser(java.lang.String,\ int,\ int,\ int,\ int)
+comment2.params=
+comment2.target=void\ werfen()
+comment3.params=
+comment3.target=boolean\ treffer()
+comment4.params=
+comment4.target=boolean\ istLeer()
+comment5.params=n
+comment5.target=void\ nachladen(int)
+comment6.params=
+comment6.target=void\ zeigeInfo()
+numComments=7

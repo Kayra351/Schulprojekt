@@ -1,0 +1,18 @@
+#BlueJ class context
+comment0.target=Spezielle_Raumaktionen
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ Spezielle_Raumaktionen.\r\n\ -Shop,R\u00E4tsel,Monster,/Gegner/Fallen\r\n\ @author\ ()\ \r\n\ @version\ (27.03.2026)\r\n
+comment1.params=shop\ R\u00E4tsel\ Monster\ Fallen
+comment1.target=Spezielle_Raumaktionen(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String)
+comment2.params=
+comment2.target=java.lang.String\ getShop()
+comment3.params=
+comment3.target=java.lang.String\ getR\u00E4tsel()
+comment4.params=
+comment4.target=java.lang.String\ getMonster()
+comment5.params=
+comment5.target=java.lang.String\ getGegner()
+comment6.params=
+comment6.target=java.lang.String\ getFallen()
+comment7.params=Raum
+comment7.target=void\ Raumaktionen(Ort)
+numComments=8

@@ -1,0 +1,14 @@
+#BlueJ class context
+comment0.target=Messer
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ Messer.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ s\ sch\ h
+comment1.target=Messer(java.lang.String,\ int,\ int,\ int)
+comment2.params=
+comment2.target=void\ angreifen()
+comment3.params=
+comment3.target=void\ schaerfen()
+comment4.params=
+comment4.target=boolean\ istKaputt()
+comment5.params=
+comment5.target=void\ zeigeInfo()
+numComments=6

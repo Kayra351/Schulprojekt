@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=CodeSchluessel
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ CodeSchluessel.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ code\ maxV
+comment1.target=CodeSchluessel(java.lang.String,\ java.lang.String,\ int)
+comment2.params=code
+comment2.target=void\ codeEingeben(java.lang.String)
+comment3.params=
+comment3.target=boolean\ istBenutzbar()
+comment4.params=
+comment4.target=void\ zeigeStatus()
+numComments=5

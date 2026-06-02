@@ -1,0 +1,16 @@
+#BlueJ class context
+comment0.target=Taschenlampe
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ Taschenlampe.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ b
+comment1.target=Taschenlampe(java.lang.String,\ int)
+comment2.params=
+comment2.target=void\ eischalten()
+comment3.params=
+comment3.target=void\ ausschalten()
+comment4.params=
+comment4.target=void\ leuchten()
+comment5.params=
+comment5.target=boolean\ istLeer()
+comment6.params=
+comment6.target=void\ aufladen()
+numComments=7

@@ -1,0 +1,16 @@
+#BlueJ class context
+comment0.target=Kampf
+comment0.text=\r\n\ Kampf\ -\ Verbindet\ MC,\ Monster,\ Messer\ und\ Wurfmesser\ zu\ einem\ Kampfsystem.\r\n\r\n\ Benutzung\:\r\n\ \ \ Monster\ gegner\ \=\ new\ Monster("Zombie",\ 8,\ 30);\r\n\ \ \ Kampf\ k\ \=\ new\ Kampf(mc,\ gegner,\ scanner);\r\n\ \ \ k.starten();\r\n\r\n\ @author\ (Ihr\ Name)\r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=pSpieler\ pMonster\ pScanner
+comment1.target=Kampf(MC,\ Monster,\ java.util.Scanner)
+comment2.params=
+comment2.target=void\ starten()
+comment3.params=
+comment3.target=void\ spielerZug()
+comment4.params=
+comment4.target=void\ monsterZug()
+comment5.params=
+comment5.target=void\ zeigeKampfStatus()
+comment6.params=
+comment6.target=void\ kampfEnde()
+numComments=7

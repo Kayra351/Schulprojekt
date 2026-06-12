@@ -1,0 +1,14 @@
+#BlueJ class context
+comment0.target=ReatselSchluessel
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ ReatselSchluessel.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ frage\ antwort
+comment1.target=ReatselSchluessel(java.lang.String,\ java.lang.String,\ java.lang.String)
+comment2.params=
+comment2.target=void\ zeigeFrage()
+comment3.params=antwort
+comment3.target=void\ pruefeAntwort(java.lang.String)
+comment4.params=
+comment4.target=boolean\ istBenutzbar()
+comment5.params=
+comment5.target=void\ zeigeInfo()
+numComments=6

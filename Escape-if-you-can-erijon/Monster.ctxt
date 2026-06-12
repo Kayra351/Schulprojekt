@@ -1,0 +1,26 @@
+#BlueJ class context
+comment0.target=Monster
+comment0.text=\r\n\ Monster\ -\ Gegner\ im\ Kampf\r\n\r\n\ @author\ (Ihr\ Name)\r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=pName\ pAttack\ pLp
+comment1.target=Monster(java.lang.String,\ int,\ int)
+comment10.params=
+comment10.target=int\ getXp()
+comment11.params=pXp
+comment11.target=void\ setXp(int)
+comment2.params=mc
+comment2.target=int\ angreifen(MC)
+comment3.params=
+comment3.target=boolean\ istBesiegt()
+comment4.params=
+comment4.target=java.lang.String\ getName()
+comment5.params=pName
+comment5.target=void\ setName(java.lang.String)
+comment6.params=
+comment6.target=int\ getAttack()
+comment7.params=pAttack
+comment7.target=void\ setAttack(int)
+comment8.params=
+comment8.target=int\ getLp()
+comment9.params=pLp
+comment9.target=void\ setLp(int)
+numComments=12

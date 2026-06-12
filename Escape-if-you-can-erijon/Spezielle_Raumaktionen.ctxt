@@ -1,0 +1,8 @@
+#BlueJ class context
+comment0.target=Spezielle_Raumaktionen
+comment0.text=\r\n\ Spezielle_Raumaktionen\ -\ Weist\ einem\ Ort\ zuf\u00E4llig\ ein\ Event\ zu.\r\n\ M\u00F6gliche\ Events\:\ shop,\ monster,\ gegner,\ fallen,\ raetsel\r\n\r\n\ @author\ ()\r\n\ @version\ (27.03.2026)\r\n
+comment1.params=raum
+comment1.target=void\ zufaelligesEvent(Ort)
+comment2.params=raum\ event
+comment2.target=void\ setzeEvent(Ort,\ java.lang.String)
+numComments=3

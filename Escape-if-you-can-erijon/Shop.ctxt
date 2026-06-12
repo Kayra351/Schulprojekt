@@ -1,0 +1,25 @@
+#BlueJ class context
+comment0.target=Shop
+comment1.params=Itemname\ preis
+comment1.target=Shop(java.lang.String,\ int)
+comment10.params=preis
+comment10.target=void\ setPreis(int)
+comment11.params=Itemname
+comment11.target=void\ setItemname(java.lang.String)
+comment2.params=scanner
+comment2.target=java.lang.String\ readLineOrStop(java.util.Scanner)
+comment3.params=sec
+comment3.target=void\ pause(double)
+comment4.params=playerInv\ mc
+comment4.target=void\ shopstart(java.util.List,\ MC)
+comment5.params=itemName\ pPreis\ mc
+comment5.target=void\ Kaufen(java.lang.String,\ int,\ MC)
+comment6.params=mc
+comment6.target=int\ getMuenzen(MC)
+comment7.params=
+comment7.target=int\ getPreis()
+comment8.params=
+comment8.target=java.lang.String\ getItemname()
+comment9.params=muenzen\ mc
+comment9.target=void\ setMuenzen(int,\ MC)
+numComments=12

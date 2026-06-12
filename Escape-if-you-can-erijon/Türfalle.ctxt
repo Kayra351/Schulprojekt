@@ -1,0 +1,9 @@
+#BlueJ class context
+comment0.target=T\u00FCrfalle
+comment1.params=
+comment1.target=T\u00FCrfalle()
+comment2.params=
+comment2.target=int\ getFallent\u00FCr()
+comment3.params=t\u00FCrnummer
+comment3.target=void\ \u00F6ffneT\u00FCr(int)
+numComments=4

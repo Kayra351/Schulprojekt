@@ -1,0 +1,14 @@
+#BlueJ class context
+comment0.target=FarbSchluessel
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ FarbSchluessel.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ f\ h
+comment1.target=FarbSchluessel(java.lang.String,\ java.lang.String,\ int)
+comment2.params=t
+comment2.target=boolean\ passtZu(Tuer)
+comment3.params=
+comment3.target=void\ benutzen()
+comment4.params=
+comment4.target=boolean\ istBenutzbar()
+comment5.params=
+comment5.target=void\ zeigeInfo()
+numComments=6

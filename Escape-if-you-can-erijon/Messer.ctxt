@@ -1,0 +1,24 @@
+#BlueJ class context
+comment0.target=Messer
+comment0.text=\r\n\ Messer\ -\ Nahkampfwaffe\ des\ Spielers\r\n\r\n\ @author\ (Ihr\ Name)\r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=n\ s\ sch\ h
+comment1.target=Messer(java.lang.String,\ int,\ int,\ int)
+comment10.params=
+comment10.target=void\ zeigeInfo()
+comment2.params=monster
+comment2.target=int\ angreifen(Monster)
+comment3.params=mc
+comment3.target=int\ angreifen(MC)
+comment4.params=
+comment4.target=void\ schaerfen()
+comment5.params=
+comment5.target=boolean\ istKaputt()
+comment6.params=
+comment6.target=java.lang.String\ getName()
+comment7.params=
+comment7.target=int\ getSchaden()
+comment8.params=
+comment8.target=int\ getSchaerfe()
+comment9.params=
+comment9.target=int\ getHaltbarkeit()
+numComments=11

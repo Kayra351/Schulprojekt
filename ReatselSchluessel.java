@@ -5,7 +5,7 @@
  * @author (Ihr Name) 
  * @version (eine Versionsnummer oder ein Datum)
  */
-public class ReatselSchluessel
+public class ReatselSchluessel implements Schluessel
 {
     String name;
     String raetselFrage;
@@ -40,10 +40,30 @@ public class ReatselSchluessel
     } 
     
     public boolean istBenutzbar()
-    { 
+    {
         return istGeloest;
-    } 
-    
+    }
+
+    public String getName()
+    {
+        return name;
+    }
+
+    public void benutzen()
+    {
+        System.out.println(name + " wurde benutzt.");
+    }
+
+    public void loese(java.util.Scanner scanner)
+    {
+        zeigeFrage();
+        while (!istGeloest) {
+            System.out.print("Antwort: ");
+            String antwort = scanner.nextLine();
+            pruefeAntwort(antwort);
+        }
+    }
+
     public void zeigeInfo()
     { 
         System.out.println("Rätsel-Schlüssel: " + name);

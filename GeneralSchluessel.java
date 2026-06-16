@@ -5,7 +5,7 @@
  * @author (Ihr Name) 
  * @version (eine Versionsnummer oder ein Datum)
  */
-public class GeneralSchluessel
+public class GeneralSchluessel implements Schluessel
 {
     String name;
     int haltbarkeit;
@@ -38,13 +38,18 @@ public class GeneralSchluessel
 
     } 
     
-    public boolean istBenutzbar() 
-    { 
+    public boolean istBenutzbar()
+    {
         return istAktiv;
-    } 
-    
-    public void zeigeInfo() 
-    { 
+    }
+
+    public String getName()
+    {
+        return name;
+    }
+
+    public void zeigeInfo()
+    {
         System.out.println("Generalschlüssel:" + name);
         System.out.println("Haltbarkeit:" + haltbarkeit);
     } 

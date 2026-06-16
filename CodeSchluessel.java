@@ -5,7 +5,7 @@
  * @author (Ihr Name) 
  * @version (eine Versionsnummer oder ein Datum)
  */
-public class CodeSchluessel
+public class CodeSchluessel implements Schluessel
 {
     String name;
     String richtigerCode;
@@ -49,10 +49,21 @@ public class CodeSchluessel
             } 
         } 
     } 
-    public boolean istBenutzbar() 
-    { 
+    public boolean istBenutzbar()
+    {
         return istAktiv && !istGesperrt;
-    } 
+    }
+
+    public String getName()
+    {
+        return name;
+    }
+
+    public void benutzen()
+    {
+        System.out.println(name + " wurde benutzt.");
+    }
+
     public void zeigeStatus()
     { 
         System.out.println("Versuche: " + versuche + "/" + maxVersuche);

@@ -5,7 +5,7 @@
  * @author (Ihr Name) 
  * @version (eine Versionsnummer oder ein Datum)
  */
-public class FarbSchluessel
+public class FarbSchluessel implements Schluessel
 {
     String name;
     String farbe;
@@ -18,14 +18,24 @@ public class FarbSchluessel
         farbe = f;
         haltbarkeit = h;
         istAktiv = true;
-        
+
     }
 
-    public boolean passtZu(Tuer t)
+    public String getName()
     {
-        return farbe.equals(t);
-    } 
-    
+        return name;
+    }
+
+    public String getFarbe()
+    {
+        return farbe;
+    }
+
+    public boolean passtZuFarbe(String tuerFarbe)
+    {
+        return farbe.equalsIgnoreCase(tuerFarbe);
+    }
+
     public void benutzen()
     { 
         if (haltbarkeit > 0) 

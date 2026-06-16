@@ -1,36 +1,99 @@
 import java.util.*;
 
 /**
- * Tuer verbindet zwei Orte und kann verschlossen sein.
- * Schlüssel werden (wie das restliche Inventar) als Strings geführt;
- * "Generalschlüssel" passt immer, ein passender Farbname passt bei Farbtüren.
+ * Tuer verbindet zwei Orte und kann durch einen Schluessel
+ * (Code-, Rätsel-, Farb- oder Generalschlüssel) verschlossen sein.
  */
 public class Tuer {
     private Ort von;
     private Ort nach;
-    private boolean istGesperrt;
-    private String benoetigterSchluessel;
-    private String farbe;          // null = keine Farbtür
-    private Türfalle türfalle;     // null = keine Falle
+    private boolean offen;
+    private Schluessel schluessel;  // null = immer offen
+    private String tuerFarbe;       // nur für FarbSchluessel relevant
+    private Türfalle türfalle;      // null = keine Falle
 
-    public Tuer(Ort von, Ort nach, boolean istGesperrt, String benoetigterSchluessel, boolean hatTürfalle) {
+    public Tuer(Ort von, Ort nach, Schluessel schluessel) {
         this.von = von;
         this.nach = nach;
-        this.istGesperrt = istGesperrt;
-        this.benoetigterSchluessel = benoetigterSchluessel;
+        this.schluessel = schluessel;
+        this.offen = (schluessel == null);
+        this.tuerFarbe = null;
+        this.türfalle = null;
+    }
+
+    public Tuer(Ort von, Ort nach, Schluessel schluessel, boolean hatTürfalle) {
+        this(von, nach, schluessel);
         this.türfalle = hatTürfalle ? new Türfalle() : null;
-        this.farbe = null;
     }
 
-    public Tuer(Ort von, Ort nach, boolean istGesperrt, String benoetigterSchluessel, boolean hatTürfalle, String farbe) {
-        this(von, nach, istGesperrt, benoetigterSchluessel, hatTürfalle);
-        this.farbe = farbe;
+    // Für Farbtüren
+    public Tuer(Ort von, Ort nach, FarbSchluessel schluessel, String tuerFarbe) {
+        this(von, nach, (Schluessel) schluessel);
+        this.tuerFarbe = tuerFarbe;
     }
 
-    public boolean istGesperrt()      { return istGesperrt; }
-    public String getFarbe()          { return farbe; }
-    public boolean hatTürfalle()      { return türfalle != null; }
-    public String getBenoetigterSchluessel() { return benoetigterSchluessel; }
+    public boolean versucheOeffnen(List<String> inventar, Scanner scanner) {
+        if (offen) return true;
+
+        String schluesselName = schluessel.getName();
+        boolean hatSchluessel = inventar.stream()
+            .anyMatch(i -> i.equalsIgnoreCase(schluesselName));
+
+        if (!hatSchluessel) {
+            System.out.println("Tür verschlossen! Du brauchst: " + schluesselName);
+            return false;
+        }
+
+        boolean geoeffnet = false;
+
+        if (schluessel instanceof CodeSchluessel cs) {
+            if (!cs.istBenutzbar()) {
+                System.out.println("Gib den Code ein:");
+                cs.codeEingeben(scanner.nextLine());
+            }
+            if (cs.istBenutzbar()) {
+                oeffne(schluessel);
+                geoeffnet = true;
+            }
+        }
+        else if (schluessel instanceof ReatselSchluessel rs) {
+            if (!rs.istBenutzbar()) {
+                rs.loese(scanner);
+            }
+            if (rs.istBenutzbar()) {
+                oeffne(schluessel);
+                geoeffnet = true;
+            }
+        }
+        else if (schluessel instanceof FarbSchluessel fs) {
+            if (tuerFarbe != null && !fs.passtZuFarbe(tuerFarbe)) {
+                System.out.println("Falscher Farbschlüssel für diese Tür!");
+            } else {
+                oeffne(schluessel);
+                geoeffnet = true;
+            }
+        }
+        else if (schluessel.istBenutzbar()) {
+            oeffne(schluessel);
+            geoeffnet = true;
+        }
+
+        if (geoeffnet) {
+            inventar.removeIf(i -> i.equalsIgnoreCase(schluesselName));
+            System.out.println(schluesselName + " wurde verbraucht.");
+        }
+
+        return geoeffnet;
+    }
+
+    void oeffne(Schluessel s) {
+        s.benutzen();
+        offen = true;
+        System.out.println("Tür ist jetzt offen!");
+        if (türfalle != null) {
+            türfalle.öffneTür(null);
+        }
+    }
 
     public boolean verbindet(Ort a, Ort b) {
         return (von == a && nach == b) || (von == b && nach == a);
@@ -43,26 +106,9 @@ public class Tuer {
         return null;
     }
 
-    public boolean oeffnen(List<String> inventar, MC mc) {
-        if (!istGesperrt) return true;
+    public boolean istOffen() { return offen; }
 
-        for (String item : new ArrayList<>(inventar)) {
-            boolean passt = item.equalsIgnoreCase(benoetigterSchluessel)
-                         || item.equalsIgnoreCase("Generalschlüssel");
-            if (!passt && farbe != null && item.toLowerCase().contains(farbe.toLowerCase())) {
-                passt = true;
-            }
-            if (passt) {
-                istGesperrt = false;
-                inventar.remove(item);
-                System.out.println("Du hast die Tür mit '" + item + "' geöffnet.");
-                if (türfalle != null) {
-                    türfalle.öffneTür(mc);
-                }
-                return true;
-            }
-        }
-        System.out.println("Diese Tür ist gesperrt! Du brauchst: " + benoetigterSchluessel);
-        return false;
+    public String getSchluesselName() {
+        return schluessel != null ? schluessel.getName() : "";
     }
 }

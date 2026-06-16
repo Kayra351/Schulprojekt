@@ -110,5 +110,9 @@ public class MC
         inventar.add(item);
         System.out.println(item + " wurde eingesteckt");
     }
+
+    public List<String> getInventar() {
+        return inventar;
+    }
 }
 
